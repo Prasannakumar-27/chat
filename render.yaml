@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: chat-app-backend
+    env: node
+    plan: free
+    buildCommand: cd server && npm install
+    startCommand: cd server && node index.js
+    envVars:
+      - key: MONGO_URI
+        value: "mongodb+srv://prasanna:user%40123@chat.utr8ma8.mongodb.net/?appName=chat"
+      - key: JWT_SECRET
+        value: "prassana123"
+      - key: CLIENT_URL
+        value: "https://chats-app-nine.vercel.app/"
+    autoDeploy: true

@@ -1,0 +1,99 @@
+/* CHAT PAGE LAYOUT */
+
+.chat-page-container {
+    min-height: 100vh;
+    width: 100%;
+    background: var(--gradient-bg);
+    display: flex;
+    flex-direction: column;
+    padding: clamp(0.5rem, 1vw, 1rem);
+    overflow: hidden;
+}
+
+.chat-page-grid {
+    display: grid;
+    grid-template-columns: var(--chat-grid-columns, minmax(320px, 360px) minmax(0, 1fr));
+    gap: var(--chat-grid-gap, 1rem);
+    padding: var(--chat-grid-padding, 1rem);
+    height: var(--chat-grid-height, calc(100vh - 110px));
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+}
+
+.chat-pane {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    height: 100%;
+}
+
+.chat-pane--mobile {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    transform: translateZ(0);
+    transition: transform var(--transition-slow), opacity var(--transition-slow);
+}
+
+.chat-pane--active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.chat-pane--hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.chat-pane--mobile.chat-pane--list:not(.chat-pane--active) {
+    transform: translateX(-100%);
+}
+
+.chat-pane--mobile.chat-pane--conversation:not(.chat-pane--active) {
+    transform: translateX(100%);
+}
+
+.chat-pane--mobile.chat-pane--list {
+    z-index: 2;
+}
+
+.chat-pane--mobile.chat-pane--conversation {
+    z-index: 1;
+}
+
+@media (min-width: 769px) {
+    .chat-page-container {
+        padding: clamp(0.75rem, 1.5vw, 1.5rem);
+    }
+
+    .chat-page-grid {
+        border-radius: var(--radius-xl);
+        background: transparent;
+    }
+}
+
+@media (max-width: 768px) {
+    .chat-page-container {
+        padding: 0;
+    }
+
+    .chat-page-grid {
+        grid-template-columns: 1fr;
+        padding: 0.5rem;
+        gap: 0;
+        min-height: calc(100vh - 64px);
+    }
+
+    .chat-pane--mobile {
+        background: transparent;
+    }
+}
+
+@media (max-width: 480px) {
+    .chat-page-grid {
+        padding: 0.25rem;
+    }
+}
